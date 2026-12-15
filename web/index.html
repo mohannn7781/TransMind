@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7f4" />
+  <title>TransitMind — Move with a little more certainty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TransitMind home"><span class="brand-mark"><span></span><span></span><span></span></span><span>transit<span class="brand-light">mind</span></span></a>
+      <div class="side-label">YOUR JOURNEY</div>
+      <button class="nav-link active" data-view="commuter"><span class="nav-icon">⌖</span> Plan a trip</button>
+      <button class="nav-link" data-view="operator"><span class="nav-icon">▦</span> Network pulse</button>
+      <div class="sidebar-bottom"><span class="live-dot"></span><div><b>Network live</b><small>Community signals active</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span> transitmind</button><div class="top-spacer"></div><div class="service-pill"><span class="live-dot"></span> SERVICE ACTIVE</div><div class="avatar">TM</div></header>
+      <section id="commuter" class="view">
+        <div class="hero"><div><p class="eyebrow">YOUR CITY, IN MOTION</p><h1>Move with a little<br class="desktop-only"> more certainty.</h1><p class="hero-copy">Live crowding and wait estimates, powered by the people on your route.</p></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="route-line"><i></i><i></i><i></i><i></i><i></i></div><div class="bus">▰</div><div class="hill hill-a"></div><div class="hill hill-b"></div></div></div>
+        <div class="content-grid">
+          <section class="card trip-card"><div class="card-head"><div><p class="eyebrow">NEXT RIDE</p><h2>Where are you headed?</h2></div><div class="head-icon">↗</div></div>
+            <div class="select-row"><label>ROUTE<select id="route-select"></select></label><label>STOP<select id="stop-select"></select></label></div>
+            <div id="prediction" class="prediction"><div class="loading"><span class="spinner"></span> Finding your ride…</div></div>
+          </section>
+          <section class="card report-card"><div class="card-head"><div><p class="eyebrow">HELP THE NEXT RIDER</p><h2>What’s it like right now?</h2></div><div class="head-icon warm">✳</div></div>
+            <p class="muted">A quick report makes this estimate better for everyone.</p>
+            <div class="report-label">CROWDING ON YOUR VEHICLE</div><div class="crowd-options"><button data-level="low"><span>◌</span>Seats<br>available</button><button data-level="moderate"><span>◉</span>Some seats<br>available</button><button data-level="high"><span>▥</span>Standing<br>room</button><button data-level="overcrowded"><span>▦</span>Very<br>crowded</button></div>
+            <button id="send-report" class="primary-btn" disabled>Send quick report <span>→</span></button><p id="report-message" class="report-message" aria-live="polite"></p>
+            <div class="divider"><span>OR SHARE A DELAY</span></div><div class="delay-row"><span>Vehicle running late?</span><select id="delay-select"><option value="">Choose delay</option><option value="5">About 5 min</option><option value="10">About 10 min</option><option value="15">About 15 min</option><option value="25">25+ min</option></select><button id="send-delay" class="icon-btn" aria-label="Send delay report">→</button></div>
+          </section>
+        </div>
+        <div class="trust-note"><span>✳</span><span>Estimates blend typical service patterns with recent rider reports. <b>Keep sharing what you see.</b></span></div>
+      </section>
+      <section id="operator" class="view hidden">
+        <div class="page-title"><div><p class="eyebrow">OPERATIONS OVERVIEW</p><h1>Network pulse</h1><p class="hero-copy">A live read on crowding and wait pressure across the network.</p></div><button id="refresh-hotspots" class="secondary-btn">↻ &nbsp; Refresh</button></div>
+        <div class="metric-grid"><div class="metric card"><span class="metric-icon green">⌖</span><span class="metric-label">ROUTES TRACKED</span><strong>03</strong><small>Across 3 corridors</small></div><div class="metric card"><span class="metric-icon orange">♟</span><span class="metric-label">COMMUNITY REPORTS</span><strong id="report-total">—</strong><small>Recent rider signals</small></div><div class="metric card"><span class="metric-icon blue">◷</span><span class="metric-label">NETWORK HEADWAY</span><strong>11 <em>min</em></strong><small>Typical scheduled average</small></div></div>
+        <section class="card hotspot-card"><div class="card-head"><div><p class="eyebrow">WHERE TO LOOK</p><h2>Current pressure points</h2></div><span class="updated-label"><span class="live-dot"></span> Refreshes on demand</span></div><div class="table-wrap"><table><thead><tr><th>ROUTE & STOP</th><th>EST. OCCUPANCY</th><th>CROWDING</th><th>EXPECTED WAIT</th><th>RIDER SIGNALS</th></tr></thead><tbody id="hotspot-body"><tr><td colspan="5" class="loading">Loading network…</td></tr></tbody></table></div></section>
+        <div class="operator-foot">Use this view to spot emerging bottlenecks. Predictions are directional and improve as service history grows.</div>
+      </section>
+      <footer><span>TRANSITMIND <i>·</i> PUBLIC TRANSPORT INTELLIGENCE</span><span>BUILT FOR THE JOURNEY AHEAD</span></footer>
+    </main>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
